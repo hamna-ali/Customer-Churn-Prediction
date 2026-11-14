@@ -1,0 +1,38 @@
+project:
+  name: customer-churn-prediction
+  random_seed: 42
+
+data:
+  source_url: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  raw_filename: telco_customer_churn.csv
+  target_column: Churn
+  id_column: customerID
+  expected_columns:
+    - customerID
+    - gender
+    - SeniorCitizen
+    - Partner
+    - Dependents
+    - tenure
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+    - MonthlyCharges
+    - TotalCharges
+    - Churn
+
+artifacts:
+  models_dir: models
+  reports_dir: reports
