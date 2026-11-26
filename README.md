@@ -1,122 +1,80 @@
+
 # Customer Churn Prediction System
 
-An end-to-end, production-oriented machine learning system that predicts customer churn for a telecom provider using the **IBM Telco Customer Churn** dataset.
+## Overview
 
-> **Status:** Phase 1 — project initialization. No model has been trained yet.
+The Customer Churn Prediction System is an end-to-end machine learning application that predicts the likelihood of a telecommunications customer leaving a service. It combines a tuned XGBoost model with explainable AI, a FastAPI backend, PostgreSQL persistence, and a Streamlit dashboard to support churn analysis and customer-risk assessment.
 
----
+The system is containerized with Docker and orchestrated using Docker Compose, with the dashboard communicating with the backend through REST APIs.
 
-## 1. Business Problem
+## Problem Statement
 
-Getting a new customer typically costs more than keeping an existing one. A telecom operator loses recurring revenue each time a subscriber cancels ("churns"). If the business can spot customers who are **likely to churn** before they leave, the retention team can step in with targeted offers, better contracts or service fixes, focusing its effort and budget where the return is highest.
+Customer churn can affect revenue, customer retention, and long-term business growth. Identifying customers who may leave is challenging when customer data contains multiple behavioral and service-related attributes.
 
-**Key question:** *Given a customer's demographics, account details and subscribed services, how likely are they to churn?*
+Businesses need a reliable way to estimate churn risk, understand the factors influencing model predictions, and review prediction history. A useful solution must also provide consistent inference, traceable records, and an accessible interface for exploring results.
 
-## 2. Project Objectives
+## Proposed Solution
 
-1. Build a reproducible data pipeline (ingestion → validation → cleaning → feature engineering).
-2. Train and compare interpretable baselines and stronger tree-based models.
-3. Evaluate with business-relevant metrics (recall/precision on churners, PR-AUC, cost-based thresholding), not just accuracy, because the classes are imbalanced.
-4. Explain predictions (global and per-customer) so the retention team can act on them.
-5. Serve predictions through a REST API, packaged with Docker.
-6. Apply MLOps practices: experiment tracking, testing, CI, and monitoring hooks.
+The Customer Churn Prediction System uses the IBM Telco Customer Churn dataset to train and evaluate a machine learning pipeline that estimates customer churn probability.
 
-## 3. Technology Stack
+A tuned XGBoost classifier generates predictions, while SHAP provides feature-level explanations of the model’s output. FastAPI exposes inference and history endpoints, PostgreSQL stores prediction records, and Streamlit provides an interactive dashboard for predictions, analytics, and model information.
 
-| Layer | Current (Phase 1) | Planned |
-|---|---|---|
-| Language | Python 3.12 | — |
-| Data | pandas, NumPy | Pandera (schema validation) |
-| ML | scikit-learn | XGBoost / LightGBM, imbalanced-learn |
-| Explainability | — | SHAP |
-| Experiment tracking | — | MLflow |
-| Serving | — | FastAPI + Pydantic, Uvicorn |
-| Packaging / deploy | pyproject (editable install) | Docker, docker-compose |
-| Quality | pytest, ruff | pre-commit, GitHub Actions CI |
-| EDA | Jupyter, matplotlib, seaborn | — |
+The system uses a validation-selected decision threshold of **0.26**, chosen to prioritize churn recall while maintaining validation precision of at least 0.50. The model’s final holdout evaluation is reported separately from model selection.
 
-Dependencies are added **only when the phase that needs them begins**, so the environment stays lean.
+## Features
 
-## 4. System Architecture Overview
+- **Churn Prediction:** Estimates a customer’s churn probability and classifies the prediction using the configured decision threshold.
+- **Risk Classification:** Assigns risk tiers to help users review customers who may need attention.
+- **Explainable AI:** Uses SHAP to show feature contributions to individual predictions and support model transparency. Explanations describe model attribution, not causal relationships.
+- **Customer Prediction Dashboard:** Provides an interface for submitting customer information and reviewing prediction results.
+- **Risk Analytics:** Displays churn-related analytics and prediction summaries.
+- **Prediction History:** Stores and retrieves prediction records, including customer identifiers, probabilities, classifications, request IDs, timestamps, and explanations.
+- **Model Governance:** Presents model information and evaluation metrics to support review of model performance.
+- **Batch Inference:** Supports predictions for multiple customer records through the backend API.
+- **Containerized Deployment:** Runs the FastAPI backend and Streamlit dashboard as separate Docker Compose services.
+- **Database Persistence:** Stores prediction records in PostgreSQL for retrieval and audit-oriented review.
 
-```mermaid
-flowchart LR
-    A["IBM Telco CSV (GitHub)"] --> B["Ingestion<br/>download + checksum + schema"]
-    B --> C["data/raw (immutable)"]
-    C --> D["Cleaning & Validation"]
-    D --> E["Feature Engineering<br/>sklearn Pipeline"]
-    E --> F["Training & Evaluation<br/>MLflow tracking"]
-    F --> G["Model Artifact<br/>models/"]
-    G --> H["FastAPI Inference Service"]
-    H --> I["Clients / Retention Dashboard"]
-    H --> J["Monitoring<br/>drift and performance"]
-```
+## Technologies
 
-### Repository Layout
+- **Machine Learning:** Python, XGBoost, Scikit-learn
+- **Model Explainability:** SHAP
+- **Data Processing:** NumPy, Pandas
+- **Backend:** FastAPI, Pydantic, Uvicorn
+- **Database:** PostgreSQL, SQLAlchemy, asyncpg
+- **Database Migrations:** Alembic
+- **Frontend / Dashboard:** Streamlit, Plotly
+- **Containerization & Orchestration:** Docker, Docker Compose
+- **Testing:** pytest
+- **Tools:** Git, GitHub, Postman, Swagger UI
 
-```
-├── configs/config.yaml     # Non-secret configuration (paths, URL, seed, schema)
-├── data/{raw,interim,processed}/   # Git-ignored; reproducible via scripts
-├── docs/dataset.md         # Dataset documentation
-├── models/                 # Serialized models (git-ignored)
-├── notebooks/              # Exploration only — no production logic
-├── reports/figures/
-├── scripts/download_data.py
-├── src/churn/
-│   ├── config.py           # Config loading and path resolution
-│   ├── logger.py           # Central logging
-│   ├── data/ingestion.py   # Download, checksum, schema validation
-│   ├── features/           # (Phase 3)
-│   ├── models/             # (Phase 4)
-│   └── api/                # (Phase 6)
-└── tests/
-```
+## Model Evaluation
 
-## 5. Development Roadmap
+The final holdout test set contained **1,057 customers**, including 281 churners and 776 retained customers. At the selected threshold of 0.26, the model achieved:
 
-| Phase | Scope | Status |
-|---|---|---|
-| 1 | Project setup, environment, data ingestion, documentation | ✅ Done |
-| 2 | Exploratory data analysis and data-quality report | ⏳ |
-| 3 | Data cleaning and feature-engineering pipeline | ⏳ |
-| 4 | Baseline and advanced models, cross-validation, experiment tracking | ⏳ |
-| 5 | Evaluation, threshold tuning against business cost, SHAP explainability | ⏳ |
-| 6 | FastAPI inference service with input validation | ⏳ |
-| 7 | Docker, CI (lint + tests), model registry | ⏳ |
-| 8 | Monitoring (data drift, performance) and documentation polish | ⏳ |
+- **PR-AUC:** 0.6730
+- **ROC-AUC:** 0.8442
+- **Churn Recall:** 78.65%
+- **Precision:** 51.52%
+- **F1-score:** 0.6225
+- **Accuracy:** 74.65%
 
-## 6. Setup
+The threshold was selected using validation data before the final holdout evaluation. These results measure predictive performance; they do not establish that contacting flagged customers will prevent churn.
 
-**Prerequisites:** Python 3.12, Git.
+## Use Cases
 
-```powershell
-# Windows (PowerShell)
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-copy .env.example .env          # optional; never commit .env
+- **Customer Retention:** Identify customers with elevated predicted churn risk for further review.
+- **Customer Risk Analysis:** Explore churn probabilities and model-attributed factors across customer records.
+- **Prediction Auditing:** Retrieve historical predictions and their associated explanations.
+- **Model Review:** Inspect model information and evaluation metrics through the dashboard.
+- **Application Integration:** Use REST API endpoints to integrate prediction and history functionality into other systems.
 
-python scripts/download_data.py # downloads to data/raw and validates the schema
-pytest                          # smoke tests
-ruff check .                    # lint
-```
+## System Architecture
 
-```bash
-# macOS / Linux
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && pip install -e .
-python scripts/download_data.py && pytest
-```
+The application is organized into two Docker Compose services:
 
-## 7. Engineering Decisions & Assumptions
+- **FastAPI Backend:** Loads the trained model and SHAP explainer, handles prediction requests, and persists results to PostgreSQL.
+- **Streamlit Dashboard:** Provides the user interface and communicates with FastAPI over HTTP.
+- **PostgreSQL:** Stores prediction records and supports historical retrieval.
+- **Docker Compose:** Runs the API and dashboard on a shared bridge network, with the dashboard waiting for the API health check before starting.
 
-- **`src/` layout with an installable package** (`churn`): clean imports, and tests run against the installed code.
-- **Raw data is immutable and git-ignored.** It is reproduced from the source URL, and a SHA-256 checksum is written next to the file for traceability.
-- **Configuration lives in YAML; secrets go only in environment variables** (`.env`, which is git-ignored). The project currently needs no credentials.
-- **Data source:** the IBM-hosted GitHub copy of the dataset was chosen over Kaggle so no API key is needed. The URL can be overridden with `CHURN_DATA_URL`.
-- **Version ranges, not exact pins,** in `requirements.txt` for now. A lock file will be added before deployment (Phase 7).
-- **Assumption:** the dataset is a single snapshot with no time column, so the split strategy will be stratified random splitting, not time-based.
-
-See [docs/dataset.md](docs/dataset.md) for dataset details.
+The dashboard does not load the model or access the database directly; those responsibilities remain in the backend.
