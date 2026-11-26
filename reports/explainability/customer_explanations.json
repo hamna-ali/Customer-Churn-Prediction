@@ -1,0 +1,326 @@
+{
+  "high_risk": {
+    "customer_id": "1069-XAIEM",
+    "predicted_churn_probability": 0.8539,
+    "predicted_churn_probability_pct": "85.39%",
+    "baseline_probability": 0.274,
+    "decision_threshold": 0.26,
+    "predicted_class": 1,
+    "predicted_class_label": "Churn",
+    "risk_tier": "High Risk",
+    "explanation_scale": "probability",
+    "top_positive_churn_contributors": [
+      {
+        "encoded_feature": "num__tenure",
+        "display_name": "Tenure (months)",
+        "transformed_value": -1.277040579808332,
+        "shap_contribution": 0.1726590770371762,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__Contract_Month-to-month",
+        "display_name": "Contract: Month-to-month",
+        "transformed_value": 1.0,
+        "shap_contribution": 0.11688974443239626,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__OnlineSecurity_No",
+        "display_name": "OnlineSecurity: No",
+        "transformed_value": 1.0,
+        "shap_contribution": 0.05323539731124948,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "num__TotalCharges",
+        "display_name": "Total Charges ($)",
+        "transformed_value": -0.9670264636073114,
+        "shap_contribution": 0.043874603805893295,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__TechSupport_No",
+        "display_name": "TechSupport: No",
+        "transformed_value": 1.0,
+        "shap_contribution": 0.033393621216088486,
+        "direction": "Increases Risk"
+      }
+    ],
+    "top_negative_churn_contributors": [
+      {
+        "encoded_feature": "cat__Contract_One year",
+        "display_name": "Contract: One year",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.0032348900591130086,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__StreamingTV_Yes",
+        "display_name": "StreamingTV: Yes",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.002535743451440541,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__StreamingTV_No",
+        "display_name": "StreamingTV: No",
+        "transformed_value": 1.0,
+        "shap_contribution": -0.0012233829087477867,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__DeviceProtection_Yes",
+        "display_name": "DeviceProtection: Yes",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.0008134268797695009,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__gender_Female",
+        "display_name": "gender: Female",
+        "transformed_value": 1.0,
+        "shap_contribution": -0.0007590738215833261,
+        "direction": "Decreases Risk"
+      }
+    ],
+    "raw_customer_profile": {
+      "tenure": "1",
+      "MonthlyCharges": "85.05",
+      "TotalCharges": "85.05",
+      "gender": "Female",
+      "SeniorCitizen": "Yes",
+      "Partner": "No",
+      "Dependents": "No",
+      "PhoneService": "Yes",
+      "MultipleLines": "Yes",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "No",
+      "OnlineBackup": "No",
+      "DeviceProtection": "No",
+      "TechSupport": "No",
+      "StreamingTV": "No",
+      "StreamingMovies": "Yes",
+      "Contract": "Month-to-month",
+      "PaperlessBilling": "Yes",
+      "PaymentMethod": "Electronic check"
+    },
+    "attribution_methodology": "SHAP TreeExplainer with interventional feature perturbation on training background. Values represent additive shifts in predicted churn probability.",
+    "disclaimer": "SHAP explanations describe model attribution based on learned patterns and do not establish causal relationships. High attribution indicates strong association with model output, not necessarily an actionable root cause."
+  },
+  "medium_risk": {
+    "customer_id": "6854-EXGSF",
+    "predicted_churn_probability": 0.2606,
+    "predicted_churn_probability_pct": "26.06%",
+    "baseline_probability": 0.274,
+    "decision_threshold": 0.26,
+    "predicted_class": 1,
+    "predicted_class_label": "Churn",
+    "risk_tier": "Medium Risk (Actionable Churn Threat)",
+    "explanation_scale": "probability",
+    "top_positive_churn_contributors": [
+      {
+        "encoded_feature": "num__tenure",
+        "display_name": "Tenure (months)",
+        "transformed_value": -0.9929940553506318,
+        "shap_contribution": 0.06103734393100885,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__Contract_Month-to-month",
+        "display_name": "Contract: Month-to-month",
+        "transformed_value": 1.0,
+        "shap_contribution": 0.055417831942737264,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__TechSupport_No",
+        "display_name": "TechSupport: No",
+        "transformed_value": 1.0,
+        "shap_contribution": 0.025846237201177936,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__MultipleLines_No",
+        "display_name": "MultipleLines: No",
+        "transformed_value": 0.0,
+        "shap_contribution": 0.013071432337254269,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__PaperlessBilling_No",
+        "display_name": "PaperlessBilling: No",
+        "transformed_value": 0.0,
+        "shap_contribution": 0.010568784660127754,
+        "direction": "Increases Risk"
+      }
+    ],
+    "top_negative_churn_contributors": [
+      {
+        "encoded_feature": "cat__InternetService_Fiber optic",
+        "display_name": "InternetService: Fiber optic",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.05290785332270771,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__OnlineSecurity_No",
+        "display_name": "OnlineSecurity: No",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.04780541252614757,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "num__MonthlyCharges",
+        "display_name": "Monthly Charges ($)",
+        "transformed_value": 0.018184783040986117,
+        "shap_contribution": -0.04325723334557912,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__PaymentMethod_Electronic check",
+        "display_name": "PaymentMethod: Electronic check",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.028663925951008622,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__OnlineBackup_No",
+        "display_name": "OnlineBackup: No",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.012773416934764449,
+        "direction": "Decreases Risk"
+      }
+    ],
+    "raw_customer_profile": {
+      "tenure": "8",
+      "MonthlyCharges": "65.5",
+      "TotalCharges": "573.15",
+      "gender": "Female",
+      "SeniorCitizen": "No",
+      "Partner": "No",
+      "Dependents": "No",
+      "PhoneService": "Yes",
+      "MultipleLines": "Yes",
+      "InternetService": "DSL",
+      "OnlineSecurity": "Yes",
+      "OnlineBackup": "Yes",
+      "DeviceProtection": "Yes",
+      "TechSupport": "No",
+      "StreamingTV": "No",
+      "StreamingMovies": "No",
+      "Contract": "Month-to-month",
+      "PaperlessBilling": "Yes",
+      "PaymentMethod": "Bank transfer (automatic)"
+    },
+    "attribution_methodology": "SHAP TreeExplainer with interventional feature perturbation on training background. Values represent additive shifts in predicted churn probability.",
+    "disclaimer": "SHAP explanations describe model attribution based on learned patterns and do not establish causal relationships. High attribution indicates strong association with model output, not necessarily an actionable root cause."
+  },
+  "low_risk": {
+    "customer_id": "0480-KYJVA",
+    "predicted_churn_probability": 0.0153,
+    "predicted_churn_probability_pct": "1.53%",
+    "baseline_probability": 0.274,
+    "decision_threshold": 0.26,
+    "predicted_class": 0,
+    "predicted_class_label": "Stay",
+    "risk_tier": "Low Risk (Safe / Retained)",
+    "explanation_scale": "probability",
+    "top_positive_churn_contributors": [
+      {
+        "encoded_feature": "cat__MultipleLines_No",
+        "display_name": "MultipleLines: No",
+        "transformed_value": 0.0,
+        "shap_contribution": 0.0024862754414298202,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__MultipleLines_Yes",
+        "display_name": "MultipleLines: Yes",
+        "transformed_value": 1.0,
+        "shap_contribution": 0.00046577971644745365,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__StreamingMovies_No",
+        "display_name": "StreamingMovies: No",
+        "transformed_value": 0.0,
+        "shap_contribution": 0.00043072009580838585,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__InternetService_DSL",
+        "display_name": "InternetService: DSL",
+        "transformed_value": 0.0,
+        "shap_contribution": 0.00028434272699579964,
+        "direction": "Increases Risk"
+      },
+      {
+        "encoded_feature": "cat__DeviceProtection_No",
+        "display_name": "DeviceProtection: No",
+        "transformed_value": 0.0,
+        "shap_contribution": 0.0001207608262648209,
+        "direction": "Increases Risk"
+      }
+    ],
+    "top_negative_churn_contributors": [
+      {
+        "encoded_feature": "cat__Contract_Month-to-month",
+        "display_name": "Contract: Month-to-month",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.07108654433345239,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "num__tenure",
+        "display_name": "Tenure (months)",
+        "transformed_value": 1.6040027396911973,
+        "shap_contribution": -0.03509205382952728,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__Contract_Two year",
+        "display_name": "Contract: Two year",
+        "transformed_value": 1.0,
+        "shap_contribution": -0.026783112261404837,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "cat__OnlineSecurity_No",
+        "display_name": "OnlineSecurity: No",
+        "transformed_value": 0.0,
+        "shap_contribution": -0.021701711867051002,
+        "direction": "Decreases Risk"
+      },
+      {
+        "encoded_feature": "num__MonthlyCharges",
+        "display_name": "Monthly Charges ($)",
+        "transformed_value": -1.3458751709159065,
+        "shap_contribution": -0.0177021405160838,
+        "direction": "Decreases Risk"
+      }
+    ],
+    "raw_customer_profile": {
+      "tenure": "72",
+      "MonthlyCharges": "24.25",
+      "TotalCharges": "1784.5",
+      "gender": "Female",
+      "SeniorCitizen": "No",
+      "Partner": "Yes",
+      "Dependents": "Yes",
+      "PhoneService": "Yes",
+      "MultipleLines": "Yes",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "OnlineBackup": "No internet service",
+      "DeviceProtection": "No internet service",
+      "TechSupport": "No internet service",
+      "StreamingTV": "No internet service",
+      "StreamingMovies": "No internet service",
+      "Contract": "Two year",
+      "PaperlessBilling": "No",
+      "PaymentMethod": "Credit card (automatic)"
+    },
+    "attribution_methodology": "SHAP TreeExplainer with interventional feature perturbation on training background. Values represent additive shifts in predicted churn probability.",
+    "disclaimer": "SHAP explanations describe model attribution based on learned patterns and do not establish causal relationships. High attribution indicates strong association with model output, not necessarily an actionable root cause."
+  }
+}

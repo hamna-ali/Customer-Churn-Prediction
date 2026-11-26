@@ -1,0 +1,1297 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Customer Churn Prediction API",
+    "description": "Production-grade REST API serving XGBoost customer churn predictions and SHAP explainability.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Service Health Check",
+        "description": "Returns service readiness and loaded model artifact status.",
+        "operationId": "check_health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model/info": {
+      "get": {
+        "tags": [
+          "Model Information"
+        ],
+        "summary": "Champion Model Metadata",
+        "description": "Returns detailed specifications, feature schemas, and validation metrics for the champion model.",
+        "operationId": "get_model_info_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Predict Customer Churn",
+        "description": "Compute churn probability and binary classification for a single customer profile, persisting the prediction record to database and providing optional SHAP feature attribution.",
+        "operationId": "predict_churn_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/batch": {
+      "post": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Batch Predict Customer Churn",
+        "description": "Compute vectorized churn predictions for multiple customer profiles and persist to database.",
+        "operationId": "predict_churn_batch_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchPredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predictions": {
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "List Prediction Records",
+        "description": "Retrieve paginated and filtered historical churn predictions.",
+        "operationId": "list_predictions_predictions_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 20,
+              "title": "Page Size"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by customer ID",
+              "title": "Customer Id"
+            },
+            "description": "Filter by customer ID"
+          },
+          {
+            "name": "churn_prediction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by churn prediction (0 or 1)",
+              "title": "Churn Prediction"
+            },
+            "description": "Filter by churn prediction (0 or 1)"
+          },
+          {
+            "name": "risk_tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by operational risk tier",
+              "title": "Risk Tier"
+            },
+            "description": "Filter by operational risk tier"
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter records created on or after UTC datetime",
+              "title": "Start Date"
+            },
+            "description": "Filter records created on or after UTC datetime"
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter records created on or before UTC datetime",
+              "title": "End Date"
+            },
+            "description": "Filter records created on or before UTC datetime"
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(asc|desc)$",
+              "description": "Sort order by created_at (asc or desc)",
+              "default": "desc",
+              "title": "Sort Order"
+            },
+            "description": "Sort order by created_at (asc or desc)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPredictionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predictions/{prediction_id}": {
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Get Prediction by ID",
+        "description": "Retrieve a single historical prediction record by its UUID.",
+        "operationId": "get_prediction_by_id_predictions__prediction_id__get",
+        "parameters": [
+          {
+            "name": "prediction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prediction Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionRecordResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customers/{customer_id}/predictions": {
+      "get": {
+        "tags": [
+          "Predictions"
+        ],
+        "summary": "Get Customer Prediction History",
+        "description": "Retrieve historical prediction records for a specific customer sorted newest first.",
+        "operationId": "get_customer_predictions_customers__customer_id__predictions_get",
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Customer Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Items per page",
+              "default": 20,
+              "title": "Page Size"
+            },
+            "description": "Items per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPredictionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchPredictionRequest": {
+        "properties": {
+          "customers": {
+            "items": {
+              "$ref": "#/components/schemas/CustomerFeatures"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Customers",
+            "description": "List of customer profiles to evaluate."
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 0.99,
+                "minimum": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "Custom classification threshold applied to all customers in batch."
+          },
+          "include_explanation": {
+            "type": "boolean",
+            "title": "Include Explanation",
+            "description": "Compute SHAP explanations for batch. Defaults to False for throughput.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "customers"
+        ],
+        "title": "BatchPredictionRequest",
+        "description": "Payload for batch customer churn prediction."
+      },
+      "BatchPredictionResponse": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionResponse"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "batch_size": {
+            "type": "integer",
+            "title": "Batch Size"
+          },
+          "churn_count": {
+            "type": "integer",
+            "title": "Churn Count"
+          },
+          "stay_count": {
+            "type": "integer",
+            "title": "Stay Count"
+          },
+          "mean_churn_probability": {
+            "type": "number",
+            "title": "Mean Churn Probability"
+          },
+          "decision_threshold": {
+            "type": "number",
+            "title": "Decision Threshold"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "title": "Timestamp Utc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predictions",
+          "batch_size",
+          "churn_count",
+          "stay_count",
+          "mean_churn_probability",
+          "decision_threshold",
+          "timestamp_utc"
+        ],
+        "title": "BatchPredictionResponse",
+        "description": "Response payload for batch customer churn prediction."
+      },
+      "CustomerExplanation": {
+        "properties": {
+          "baseline_probability": {
+            "type": "number",
+            "title": "Baseline Probability",
+            "description": "Model expected churn probability on representative background"
+          },
+          "predicted_churn_probability": {
+            "type": "number",
+            "title": "Predicted Churn Probability",
+            "description": "Reconstructed customer churn probability"
+          },
+          "positive_contributions": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureContribution"
+            },
+            "type": "array",
+            "title": "Positive Contributions",
+            "description": "Top domain features pushing churn probability UP"
+          },
+          "negative_contributions": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureContribution"
+            },
+            "type": "array",
+            "title": "Negative Contributions",
+            "description": "Top domain features pulling churn probability DOWN"
+          },
+          "explanation_scale": {
+            "type": "string",
+            "const": "probability",
+            "title": "Explanation Scale",
+            "default": "probability"
+          },
+          "additivity_verified": {
+            "type": "boolean",
+            "title": "Additivity Verified",
+            "description": "True if baseline + sum(contributions) matches predicted probability within tolerance"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "SHAP explanations describe model attribution based on learned patterns and do not establish causal relationships."
+          }
+        },
+        "type": "object",
+        "required": [
+          "baseline_probability",
+          "predicted_churn_probability",
+          "positive_contributions",
+          "negative_contributions",
+          "additivity_verified"
+        ],
+        "title": "CustomerExplanation",
+        "description": "Local SHAP probability-space explanation payload."
+      },
+      "CustomerFeatures": {
+        "properties": {
+          "customerID": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customerid",
+            "description": "Optional customer identifier for result mapping. Kept strictly out of model inference."
+          },
+          "tenure": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Tenure",
+            "description": "Number of months customer has stayed with company (0 to 120)"
+          },
+          "MonthlyCharges": {
+            "type": "number",
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Monthlycharges",
+            "description": "Current monthly bill amount in USD (0.0 to 500.0)"
+          },
+          "TotalCharges": {
+            "type": "number",
+            "maximum": 50000.0,
+            "minimum": 0.0,
+            "title": "Totalcharges",
+            "description": "Total charges billed over tenure in USD (0.0 to 50000.0)"
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "Female",
+              "Male"
+            ],
+            "title": "Gender",
+            "description": "Customer gender"
+          },
+          "SeniorCitizen": {
+            "type": "string",
+            "enum": [
+              "No",
+              "Yes"
+            ],
+            "title": "Seniorcitizen",
+            "description": "Senior citizen status: 'Yes' or 'No' (also accepts 1 or 0)"
+          },
+          "Partner": {
+            "type": "string",
+            "enum": [
+              "No",
+              "Yes"
+            ],
+            "title": "Partner",
+            "description": "Has partner: 'Yes' or 'No'"
+          },
+          "Dependents": {
+            "type": "string",
+            "enum": [
+              "No",
+              "Yes"
+            ],
+            "title": "Dependents",
+            "description": "Has dependents: 'Yes' or 'No'"
+          },
+          "PhoneService": {
+            "type": "string",
+            "enum": [
+              "No",
+              "Yes"
+            ],
+            "title": "Phoneservice",
+            "description": "Has phone service: 'Yes' or 'No'"
+          },
+          "MultipleLines": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No phone service",
+              "Yes"
+            ],
+            "title": "Multiplelines",
+            "description": "Multiple telephone lines status"
+          },
+          "InternetService": {
+            "type": "string",
+            "enum": [
+              "DSL",
+              "Fiber optic",
+              "No"
+            ],
+            "title": "Internetservice",
+            "description": "Internet service provider tier"
+          },
+          "OnlineSecurity": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No internet service",
+              "Yes"
+            ],
+            "title": "Onlinesecurity",
+            "description": "Online security add-on status"
+          },
+          "OnlineBackup": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No internet service",
+              "Yes"
+            ],
+            "title": "Onlinebackup",
+            "description": "Online cloud backup add-on status"
+          },
+          "DeviceProtection": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No internet service",
+              "Yes"
+            ],
+            "title": "Deviceprotection",
+            "description": "Device protection / warranty add-on status"
+          },
+          "TechSupport": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No internet service",
+              "Yes"
+            ],
+            "title": "Techsupport",
+            "description": "Technical support add-on status"
+          },
+          "StreamingTV": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No internet service",
+              "Yes"
+            ],
+            "title": "Streamingtv",
+            "description": "Streaming TV add-on status"
+          },
+          "StreamingMovies": {
+            "type": "string",
+            "enum": [
+              "No",
+              "No internet service",
+              "Yes"
+            ],
+            "title": "Streamingmovies",
+            "description": "Streaming movies add-on status"
+          },
+          "Contract": {
+            "type": "string",
+            "enum": [
+              "Month-to-month",
+              "One year",
+              "Two year"
+            ],
+            "title": "Contract",
+            "description": "Contract commitment duration"
+          },
+          "PaperlessBilling": {
+            "type": "string",
+            "enum": [
+              "No",
+              "Yes"
+            ],
+            "title": "Paperlessbilling",
+            "description": "Paperless billing opted in: 'Yes' or 'No'"
+          },
+          "PaymentMethod": {
+            "type": "string",
+            "enum": [
+              "Bank transfer (automatic)",
+              "Credit card (automatic)",
+              "Electronic check",
+              "Mailed check"
+            ],
+            "title": "Paymentmethod",
+            "description": "Billing payment method"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenure",
+          "MonthlyCharges",
+          "TotalCharges",
+          "gender",
+          "SeniorCitizen",
+          "Partner",
+          "Dependents",
+          "PhoneService",
+          "MultipleLines",
+          "InternetService",
+          "OnlineSecurity",
+          "OnlineBackup",
+          "DeviceProtection",
+          "TechSupport",
+          "StreamingTV",
+          "StreamingMovies",
+          "Contract",
+          "PaperlessBilling",
+          "PaymentMethod"
+        ],
+        "title": "CustomerFeatures",
+        "description": "Raw customer attributes matching the 19 model input features.\n\nExcludes customerID from predictive modeling to prevent target leakage/id memorization.",
+        "example": {
+          "Contract": "Month-to-month",
+          "Dependents": "No",
+          "DeviceProtection": "No",
+          "InternetService": "DSL",
+          "MonthlyCharges": 29.85,
+          "MultipleLines": "No phone service",
+          "OnlineBackup": "Yes",
+          "OnlineSecurity": "No",
+          "PaperlessBilling": "Yes",
+          "Partner": "Yes",
+          "PaymentMethod": "Electronic check",
+          "PhoneService": "No",
+          "SeniorCitizen": "No",
+          "StreamingMovies": "No",
+          "StreamingTV": "No",
+          "TechSupport": "No",
+          "TotalCharges": 29.85,
+          "customerID": "7590-VHVEG",
+          "gender": "Female",
+          "tenure": 1
+        }
+      },
+      "FeatureContribution": {
+        "properties": {
+          "feature_name": {
+            "type": "string",
+            "title": "Feature Name",
+            "description": "Original domain feature name"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name",
+            "description": "Clean display name"
+          },
+          "contribution": {
+            "type": "number",
+            "title": "Contribution",
+            "description": "Additive shift in predicted churn probability (percentage points in decimal)"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "Increases Risk",
+              "Decreases Risk"
+            ],
+            "title": "Direction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature_name",
+          "display_name",
+          "contribution",
+          "direction"
+        ],
+        "title": "FeatureContribution",
+        "description": "Individual feature contribution to churn probability shift."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "degraded",
+              "unhealthy"
+            ],
+            "title": "Status"
+          },
+          "model_loaded": {
+            "type": "boolean",
+            "title": "Model Loaded"
+          },
+          "explainer_loaded": {
+            "type": "boolean",
+            "title": "Explainer Loaded"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "title": "Timestamp Utc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "model_loaded",
+          "explainer_loaded",
+          "version",
+          "environment",
+          "timestamp_utc"
+        ],
+        "title": "HealthResponse",
+        "description": "Health check response schema."
+      },
+      "ModelInfoResponse": {
+        "properties": {
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "classifier_type": {
+            "type": "string",
+            "title": "Classifier Type"
+          },
+          "pipeline_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Pipeline Steps"
+          },
+          "total_input_features": {
+            "type": "integer",
+            "title": "Total Input Features"
+          },
+          "total_encoded_features": {
+            "type": "integer",
+            "title": "Total Encoded Features"
+          },
+          "default_threshold": {
+            "type": "number",
+            "title": "Default Threshold"
+          },
+          "alternative_threshold": {
+            "type": "number",
+            "title": "Alternative Threshold"
+          },
+          "baseline_churn_probability": {
+            "type": "number",
+            "title": "Baseline Churn Probability"
+          },
+          "feature_schema": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Feature Schema"
+          },
+          "training_metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Training Metrics"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ready"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_name",
+          "classifier_type",
+          "pipeline_steps",
+          "total_input_features",
+          "total_encoded_features",
+          "default_threshold",
+          "alternative_threshold",
+          "baseline_churn_probability",
+          "feature_schema",
+          "training_metrics"
+        ],
+        "title": "ModelInfoResponse",
+        "description": "Metadata response describing the active model pipeline."
+      },
+      "PaginatedPredictionsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionRecordResponse"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "List of prediction records"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total",
+            "description": "Total matching records count"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "Current page number"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Size",
+            "description": "Number of items per page"
+          },
+          "total_pages": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Pages",
+            "description": "Total number of pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "total_pages"
+        ],
+        "title": "PaginatedPredictionsResponse",
+        "description": "Paginated list of prediction records with metadata."
+      },
+      "PredictionRecordResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "Unique record identifier"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id",
+            "description": "Customer identifier"
+          },
+          "churn_probability": {
+            "type": "number",
+            "title": "Churn Probability",
+            "description": "Predicted churn probability"
+          },
+          "decision_threshold": {
+            "type": "number",
+            "title": "Decision Threshold",
+            "description": "Decision threshold applied"
+          },
+          "churn_prediction": {
+            "type": "integer",
+            "title": "Churn Prediction",
+            "description": "Binary classification (1=Churn, 0=Stay)"
+          },
+          "risk_tier": {
+            "type": "string",
+            "title": "Risk Tier",
+            "description": "Operational risk tier"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version",
+            "description": "Model version used for inference"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation",
+            "description": "Persisted SHAP feature attribution payload"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id",
+            "description": "Correlating API request ID"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "UTC creation timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "churn_probability",
+          "decision_threshold",
+          "churn_prediction",
+          "risk_tier",
+          "model_version",
+          "created_at"
+        ],
+        "title": "PredictionRecordResponse",
+        "description": "Schema for retrieved database prediction records."
+      },
+      "PredictionRequest": {
+        "properties": {
+          "customer": {
+            "$ref": "#/components/schemas/CustomerFeatures"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 0.99,
+                "minimum": 0.01
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "Custom classification threshold. Defaults to system configuration (0.26)."
+          },
+          "include_explanation": {
+            "type": "boolean",
+            "title": "Include Explanation",
+            "description": "Whether to compute and return local SHAP probability attribution.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer"
+        ],
+        "title": "PredictionRequest",
+        "description": "Payload for single customer churn prediction."
+      },
+      "PredictionResponse": {
+        "properties": {
+          "prediction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Id",
+            "description": "Database primary key UUID if persisted"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id",
+            "description": "Echoed customer ID"
+          },
+          "churn_probability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Churn Probability",
+            "description": "Predicted probability of churning"
+          },
+          "churn_probability_pct": {
+            "type": "string",
+            "title": "Churn Probability Pct",
+            "description": "Formatted percentage string"
+          },
+          "decision_threshold": {
+            "type": "number",
+            "title": "Decision Threshold",
+            "description": "Operating threshold used for binary classification"
+          },
+          "churn_prediction": {
+            "type": "integer",
+            "title": "Churn Prediction",
+            "description": "1 for Churn, 0 for Stay"
+          },
+          "churn_prediction_label": {
+            "type": "string",
+            "enum": [
+              "Churn",
+              "Stay"
+            ],
+            "title": "Churn Prediction Label"
+          },
+          "risk_tier": {
+            "type": "string",
+            "enum": [
+              "High Risk",
+              "Medium Risk (Actionable Threat)",
+              "Low Risk (Safe / Retained)"
+            ],
+            "title": "Risk Tier"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomerExplanation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "title": "Timestamp Utc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "churn_probability",
+          "churn_probability_pct",
+          "decision_threshold",
+          "churn_prediction",
+          "churn_prediction_label",
+          "risk_tier",
+          "timestamp_utc"
+        ],
+        "title": "PredictionResponse",
+        "description": "Response payload for customer churn prediction."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

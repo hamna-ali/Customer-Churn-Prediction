@@ -1,0 +1,82 @@
+{
+  "shap_version": "0.54.1",
+  "model_type": "XGBClassifier",
+  "model_output": "probability",
+  "background_size": 100,
+  "random_state": 42,
+  "encoded_feature_count": 46,
+  "sample_count": 1056,
+  "expected_base_value": 0.2740378874833514,
+  "npz_artifact_path": "artifacts\\shap_values_validation.npz",
+  "additivity_verification": {
+    "max_abs_diff": 1.5108271878006008e-07,
+    "mean_abs_diff": 2.4454696390923604e-08,
+    "pass_verification": 1.0,
+    "sample_count": 1056.0
+  },
+  "operating_threshold": 0.26,
+  "top_5_aggregated_features": [
+    {
+      "rank": 1,
+      "original_feature": "Contract",
+      "mean_abs_shap": 0.10178970458581056,
+      "importance_pct": 25.63612063941069
+    },
+    {
+      "rank": 2,
+      "original_feature": "tenure",
+      "mean_abs_shap": 0.06210902203669816,
+      "importance_pct": 15.64239122421589
+    },
+    {
+      "rank": 3,
+      "original_feature": "OnlineSecurity",
+      "mean_abs_shap": 0.03363414132359567,
+      "importance_pct": 8.47088522442656
+    },
+    {
+      "rank": 4,
+      "original_feature": "MonthlyCharges",
+      "mean_abs_shap": 0.03358039564401442,
+      "importance_pct": 8.457349172512481
+    },
+    {
+      "rank": 5,
+      "original_feature": "InternetService",
+      "mean_abs_shap": 0.032246018135979757,
+      "importance_pct": 8.121281169233677
+    }
+  ],
+  "top_5_encoded_features": [
+    {
+      "rank": 1,
+      "encoded_feature": "cat__Contract_Month-to-month",
+      "mean_abs_shap": 0.08345821983743726,
+      "importance_pct": 21.01926713324258
+    },
+    {
+      "rank": 2,
+      "encoded_feature": "num__tenure",
+      "mean_abs_shap": 0.06210902203669812,
+      "importance_pct": 15.642391224215874
+    },
+    {
+      "rank": 3,
+      "encoded_feature": "cat__OnlineSecurity_No",
+      "mean_abs_shap": 0.03363414132359566,
+      "importance_pct": 8.470885224426551
+    },
+    {
+      "rank": 4,
+      "encoded_feature": "num__MonthlyCharges",
+      "mean_abs_shap": 0.03358039564401445,
+      "importance_pct": 8.457349172512487
+    },
+    {
+      "rank": 5,
+      "encoded_feature": "cat__InternetService_Fiber optic",
+      "mean_abs_shap": 0.028729227817504685,
+      "importance_pct": 7.235564276402585
+    }
+  ]
+}

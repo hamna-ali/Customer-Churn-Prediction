@@ -1,0 +1,47 @@
+rank,encoded_feature,display_name,original_feature,mean_abs_shap,importance_pct,cumulative_pct
+1,cat__Contract_Month-to-month,Contract: Month-to-month,Contract,0.08345821983743726,21.01926713324258,21.01926713324258
+2,num__tenure,Tenure (months),tenure,0.06210902203669812,15.642391224215874,36.66165835745845
+3,cat__OnlineSecurity_No,OnlineSecurity: No,OnlineSecurity,0.03363414132359566,8.470885224426551,45.132543581885
+4,num__MonthlyCharges,Monthly Charges ($),MonthlyCharges,0.03358039564401445,8.457349172512487,53.58989275439749
+5,cat__InternetService_Fiber optic,InternetService: Fiber optic,InternetService,0.028729227817504685,7.235564276402585,60.825457030800074
+6,cat__TechSupport_No,TechSupport: No,TechSupport,0.02474704024717738,6.2326353320945636,67.05809236289464
+7,cat__PaymentMethod_Electronic check,PaymentMethod: Electronic check,PaymentMethod,0.023256626887926804,5.857269111750277,72.91536147464493
+8,num__TotalCharges,Total Charges ($),TotalCharges,0.014641981932298412,3.687638320042822,76.60299979468775
+9,cat__Contract_Two year,Contract: Two year,Contract,0.014497141538312563,3.6511597210647615,80.2541595157525
+10,cat__PaperlessBilling_No,PaperlessBilling: No,PaperlessBilling,0.014036342160511722,3.535105661492273,83.78926517724477
+11,cat__MultipleLines_No,MultipleLines: No,MultipleLines,0.012297032033673336,3.0970538523980817,86.88631902964285
+12,cat__OnlineBackup_No,OnlineBackup: No,OnlineBackup,0.01219559223504141,3.0715058568915885,89.95782488653444
+13,cat__StreamingMovies_Yes,StreamingMovies: Yes,StreamingMovies,0.005745114608409782,1.4469287614866007,91.40475364802104
+14,cat__Dependents_No,Dependents: No,Dependents,0.005358073044427244,1.349450885240699,92.75420453326174
+15,cat__PaperlessBilling_Yes,PaperlessBilling: Yes,PaperlessBilling,0.0044830011321442655,1.1290607268967925,93.88326526015854
+16,cat__Contract_One year,Contract: One year,Contract,0.003834343210060828,0.9656937851033635,94.8489590452619
+17,cat__SeniorCitizen_No,SeniorCitizen: No,SeniorCitizen,0.0037936459561117683,0.9554440283506922,95.8044030736126
+18,cat__StreamingTV_Yes,StreamingTV: Yes,StreamingTV,0.002665819204743753,0.6713966114132474,96.47579968502585
+19,cat__InternetService_DSL,InternetService: DSL,InternetService,0.002087831116283131,0.5258281334987883,97.00162781852464
+20,cat__StreamingMovies_No,StreamingMovies: No,StreamingMovies,0.0018448817138904214,0.46464041108269977,97.46626822960734
+21,cat__MultipleLines_Yes,MultipleLines: Yes,MultipleLines,0.001727881402307399,0.43517344175809164,97.90144167136543
+22,cat__InternetService_No,InternetService: No,InternetService,0.0014289592021919692,0.3598887593323066,98.26133043069774
+23,cat__PaymentMethod_Credit card (automatic),PaymentMethod: Credit card (automatic),PaymentMethod,0.0009061523497686002,0.22821788363448675,98.48954831433223
+24,cat__gender_Female,gender: Female,gender,0.0008480110157694079,0.21357476959260416,98.70312308392482
+25,cat__TechSupport_Yes,TechSupport: Yes,TechSupport,0.0007551005953362163,0.19017493012381276,98.89329801404864
+26,cat__Dependents_Yes,Dependents: Yes,Dependents,0.0006466841905496683,0.16286985006970903,99.05616786411835
+27,cat__StreamingTV_No,StreamingTV: No,StreamingTV,0.0005720606010367267,0.14407561787221906,99.20024348199057
+28,cat__OnlineBackup_Yes,OnlineBackup: Yes,OnlineBackup,0.0005021032264468998,0.12645658948522395,99.3267000714758
+29,cat__DeviceProtection_Yes,DeviceProtection: Yes,DeviceProtection,0.0004985755792232881,0.12556813823992583,99.45226820971573
+30,cat__Partner_Yes,Partner: Yes,Partner,0.00039441575417953925,0.09933509383266571,99.55160330354839
+31,cat__gender_Male,gender: Male,gender,0.0003212125236283808,0.08089858439155574,99.63250188793995
+32,cat__PaymentMethod_Bank transfer (automatic),PaymentMethod: Bank transfer (automatic),PaymentMethod,0.00031937347312927607,0.0804354125938886,99.71293730053384
+33,cat__PhoneService_No,PhoneService: No,PhoneService,0.0003003081288753965,0.07563373380610593,99.78857103433994
+34,cat__PaymentMethod_Mailed check,PaymentMethod: Mailed check,PaymentMethod,0.00029966445640774026,0.07547162246979497,99.86404265680973
+35,cat__SeniorCitizen_Yes,SeniorCitizen: Yes,SeniorCitizen,0.00016283387261528578,0.041010324369580804,99.90505298117931
+36,cat__PhoneService_Yes,PhoneService: Yes,PhoneService,0.00013927057020575258,0.03507581787217304,99.94012879905148
+37,cat__DeviceProtection_No,DeviceProtection: No,DeviceProtection,0.0001323027756403522,0.03332095255650992,99.97344975160799
+38,cat__Partner_No,Partner: No,Partner,0.00010541930187156952,0.026550248392004292,99.99999999999999
+39,cat__TechSupport_No internet service,TechSupport: No internet service,TechSupport,0.0,0.0,99.99999999999999
+40,cat__DeviceProtection_No internet service,DeviceProtection: No internet service,DeviceProtection,0.0,0.0,99.99999999999999
+41,cat__OnlineBackup_No internet service,OnlineBackup: No internet service,OnlineBackup,0.0,0.0,99.99999999999999
+42,cat__OnlineSecurity_Yes,OnlineSecurity: Yes,OnlineSecurity,0.0,0.0,99.99999999999999
+43,cat__OnlineSecurity_No internet service,OnlineSecurity: No internet service,OnlineSecurity,0.0,0.0,99.99999999999999
+44,cat__MultipleLines_No phone service,MultipleLines: No phone service,MultipleLines,0.0,0.0,99.99999999999999
+45,cat__StreamingMovies_No internet service,StreamingMovies: No internet service,StreamingMovies,0.0,0.0,99.99999999999999
+46,cat__StreamingTV_No internet service,StreamingTV: No internet service,StreamingTV,0.0,0.0,99.99999999999999

@@ -1,0 +1,141 @@
+{
+  "selected_at_utc": "2026-11-17T11:23:26+00:00",
+  "model_name": "Tuned XGBoost",
+  "classifier_class": "XGBClassifier",
+  "classifier_params": {
+    "objective": "binary:logistic",
+    "base_score": null,
+    "booster": null,
+    "callbacks": null,
+    "colsample_bylevel": null,
+    "colsample_bynode": null,
+    "colsample_bytree": 0.8,
+    "device": null,
+    "early_stopping_rounds": null,
+    "enable_categorical": false,
+    "eval_metric": "logloss",
+    "feature_types": null,
+    "gamma": null,
+    "grow_policy": null,
+    "importance_type": null,
+    "interaction_constraints": null,
+    "learning_rate": 0.05,
+    "max_bin": null,
+    "max_cat_threshold": null,
+    "max_cat_to_onehot": null,
+    "max_delta_step": null,
+    "max_depth": 3,
+    "max_leaves": null,
+    "min_child_weight": null,
+    "missing": NaN,
+    "monotone_constraints": null,
+    "multi_strategy": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "num_parallel_tree": null,
+    "random_state": 42,
+    "reg_alpha": null,
+    "reg_lambda": 10.0,
+    "sampling_method": null,
+    "scale_pos_weight": 1.0,
+    "subsample": 0.7,
+    "tree_method": null,
+    "validate_parameters": null,
+    "verbosity": null
+  },
+  "primary_metric": "PR-AUC (Average Precision)",
+  "cv_metrics": {
+    "pr_auc_mean": 0.6715,
+    "pr_auc_std": 0.0207,
+    "roc_auc_mean": 0.8481,
+    "roc_auc_std": 0.0118,
+    "f1_mean": 0.5971
+  },
+  "validation_metrics_default_0_5": {
+    "pr_auc": 0.645928050020147,
+    "roc_auc": 0.8503658873343153,
+    "f1": 0.5854616895874263,
+    "precision": 0.6506550218340611,
+    "recall": 0.5321428571428571,
+    "accuracy": 0.8001893939393939,
+    "tn": "696",
+    "fp": "80",
+    "fn": "131",
+    "tp": "149"
+  },
+  "threshold_optimization": {
+    "recommended_threshold": 0.26,
+    "recommendation_reason": "Threshold 0.26 satisfies precision >= 0.50 while maximizing churn recall at 84.64% (compared to 53.21% at default 0.50 threshold).",
+    "best_f1_threshold": {
+      "threshold": 0.32,
+      "precision": 0.555,
+      "recall": 0.7929,
+      "f1": 0.6529,
+      "tn": 598.0,
+      "fp": 178.0,
+      "fn": 58.0,
+      "tp": 222.0,
+      "predicted_positives": 400.0
+    },
+    "constrained_recall_threshold": {
+      "threshold": 0.26,
+      "precision": 0.5119,
+      "recall": 0.8464,
+      "f1": 0.638,
+      "tn": 550.0,
+      "fp": 226.0,
+      "fn": 43.0,
+      "tp": 237.0,
+      "predicted_positives": 463.0
+    },
+    "default_0_5_threshold": {
+      "threshold": 0.5,
+      "precision": 0.6507,
+      "recall": 0.5321,
+      "f1": 0.5855,
+      "tn": 696.0,
+      "fp": 80.0,
+      "fn": 131.0,
+      "tp": 149.0,
+      "predicted_positives": 229.0
+    }
+  },
+  "feature_schema": {
+    "numerical_features": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "categorical_features": [
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "total_input_features": 19,
+    "total_encoded_features": 46
+  },
+  "training_configuration": {
+    "training_samples": 4930,
+    "validation_samples": 1056,
+    "scale_pos_weight": 2.7691,
+    "random_state": 42
+  },
+  "mlflow_run_id": "53c380e2e0fe4f2cb85b6d2d78e6c02b",
+  "artifacts": {
+    "model_path": "artifacts/best_model.joblib",
+    "metadata_path": "artifacts/best_model_metadata.json"
+  }
+}

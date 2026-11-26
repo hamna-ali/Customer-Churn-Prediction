@@ -1,0 +1,11 @@
+rank,feature_1,feature_2,display_1,display_2,original_1,original_2,mean_abs_interaction
+1,num__tenure,cat__Contract_Month-to-month,Tenure (months),Contract: Month-to-month,tenure,Contract,0.0493229441344738
+2,cat__InternetService_Fiber optic,cat__Contract_Month-to-month,InternetService: Fiber optic,Contract: Month-to-month,InternetService,Contract,0.043539583683013916
+3,num__MonthlyCharges,cat__Contract_Month-to-month,Monthly Charges ($),Contract: Month-to-month,MonthlyCharges,Contract,0.02816210500895977
+4,num__tenure,cat__OnlineSecurity_No,Tenure (months),OnlineSecurity: No,tenure,OnlineSecurity,0.021719705313444138
+5,cat__Contract_Month-to-month,cat__Contract_One year,Contract: Month-to-month,Contract: One year,Contract,Contract,0.02120574191212654
+6,num__tenure,num__TotalCharges,Tenure (months),Total Charges ($),tenure,TotalCharges,0.015738246962428093
+7,cat__OnlineSecurity_No,cat__Contract_Month-to-month,OnlineSecurity: No,Contract: Month-to-month,OnlineSecurity,Contract,0.015140275470912457
+8,num__TotalCharges,cat__Contract_Month-to-month,Total Charges ($),Contract: Month-to-month,TotalCharges,Contract,0.014723177999258041
+9,num__tenure,cat__InternetService_Fiber optic,Tenure (months),InternetService: Fiber optic,tenure,InternetService,0.014417814090847969
+10,num__tenure,num__MonthlyCharges,Tenure (months),Monthly Charges ($),tenure,MonthlyCharges,0.014250651001930237

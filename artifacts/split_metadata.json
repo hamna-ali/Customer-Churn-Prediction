@@ -1,0 +1,93 @@
+{
+  "created_at_utc": "2026-11-17T09:20:58+00:00",
+  "random_state": 42,
+  "split_sizes": {
+    "train_size": 0.7,
+    "validation_size": 0.15,
+    "test_size": 0.15
+  },
+  "stratified_on": "Churn",
+  "raw_data": {
+    "path": "data/raw/telco_customer_churn.csv",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "rows": 7043,
+    "columns": 21
+  },
+  "n_numerical": 3,
+  "n_categorical": 16,
+  "n_encoded_features": 46,
+  "overall_churn_rate": 0.2654,
+  "splits": {
+    "train": {
+      "rows": 4930,
+      "columns": 19,
+      "churn_1": 1308,
+      "churn_0": 3622,
+      "churn_rate": 0.2653
+    },
+    "validation": {
+      "rows": 1056,
+      "columns": 19,
+      "churn_1": 280,
+      "churn_0": 776,
+      "churn_rate": 0.2652
+    },
+    "test": {
+      "rows": 1057,
+      "columns": 19,
+      "churn_1": 281,
+      "churn_0": 776,
+      "churn_rate": 0.2658
+    }
+  },
+  "transformed_shapes": {
+    "train": [
+      4930,
+      46
+    ],
+    "validation": [
+      1056,
+      46
+    ],
+    "test": [
+      1057,
+      46
+    ]
+  },
+  "total_charges_structural_fills": 11,
+  "fe_diagnostics_train_only": {
+    "pearson_tenure_totalcharges": 0.8305,
+    "pearson_monthly_totalcharges": 0.6543,
+    "pearson_tenure_monthly": 0.2584,
+    "pearson_tenure_x_monthly_vs_totalcharges": 0.9996,
+    "ratio_total_to_tenure_x_monthly_median": 1.0,
+    "skew_totalcharges": 0.9504,
+    "skew_log1p_totalcharges": -0.8026,
+    "pointbiserial_churn_totalcharges": -0.1902,
+    "pointbiserial_churn_log1p_totalcharges": -0.2267,
+    "pointbiserial_churn_tenure": -0.3435,
+    "churn_rate_by_tenure_group": {
+      "0-6": 0.5223,
+      "7-12": 0.3846,
+      "13-24": 0.273,
+      "25-48": 0.1995,
+      "49-72": 0.1014
+    }
+  },
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  },
+  "files": [
+    "data/processed/X_train.csv",
+    "data/processed/y_train.csv",
+    "data/processed/ids_train.csv",
+    "data/processed/X_validation.csv",
+    "data/processed/y_validation.csv",
+    "data/processed/ids_validation.csv",
+    "data/processed/X_test.csv",
+    "data/processed/y_test.csv",
+    "data/processed/ids_test.csv"
+  ]
+}
